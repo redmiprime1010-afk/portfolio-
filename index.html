@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dipanshu Vyas – Portfolio</title>
+<!-- Tailwind CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          dark: '#050510',
+          primary: '#6366f1',
+          secondary: '#8b5cf6',
+          accent: '#06b6d4',
+        },
+        fontFamily: {
+          sans: ['Inter', 'sans-serif'],
+          mono: ['JetBrains Mono', 'monospace'],
+        },
+      },
+    },
+  };
+</script>
+<style>
+  body{font-family:'Inter',sans-serif;background:#050510;color:#fff;margin:0;overflow-x:hidden;cursor:none;}
+  #loader{position:fixed;inset:0;background:#050510;display:flex;align-items:center;justify-content:center;z-index:9999;}
+  #loader .bar{width:200px;height:4px;background:rgba(255,255,255,0.2);overflow:hidden;position:relative;}
+  #loader .bar::after{content:'';position:absolute;left:0;top:0;height:100%;width:0;background:#6366f1;animation:load 2s linear forwards;}
+  @keyframes load{to{width:100%;}}
+
+  /* Custom cursor */
+  .cursor-inner,.cursor-outer{position:fixed;border-radius:50%;pointer-events:none;z-index:10000;}
+  .cursor-inner{width:8px;height:8px;background:#fff;mix-blend-mode:difference;}
+  .cursor-outer{width:40px;height:40px;border:2px solid #6366f1;transition:transform .2s ease-out;}
+  a:hover .cursor-outer,.button:hover .cursor-outer{transform:scale(1.5);border-color:#8b5cf6;}
+
+  /* Loading fade out */
+  .fade-out{opacity:0;visibility:hidden;transition:opacity .6s ease-out;}
+
+  /* Particle canvas */
+  #particles{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;}
+
+  /* Gradient orbs */
+  .orb{position:fixed;border-radius:50%;filter:blur(120px);opacity:0.15;pointer-events:none;}
+  .orb1{width:600px;height:600px;background:#6366f1;bottom:-300px;left:-300px;animation:float1 25s infinite alternate;}
+  .orb2{width:500px;height:500px;background:#8b5cf6;top:-250px;right:-250px;animation:float2 22s infinite alternate;}
+  .orb3{width:400px;height:400px;background:#06b6d4;top:20%;left:20%;animation:float3 20s infinite alternate;}
+  @keyframes float1{0%{transform:translate(0,0);}100%{transform:translate(30px,30px);}}
+  @keyframes float2{0%{transform:translate(0,0);}100%{transform:translate(-30px,20px);}}
+  @keyframes float3{0%{transform:translate(0,0);}100%{transform:translate(20px,-20px);}}
+
+  /* Section reveal */
+  section{opacity:0;transform:translateY(30px);transition:all .6s ease-out;}
+  section.visible{opacity:1;transform:none;}
+
+  /* Responsive adjustments */
+  @media (max-width:768px){body{cursor:auto;}
+    .cursor-inner,.cursor-outer{display:none;}
+  }
+</style>
+</head>
+<body>
+<div id="loader"><div class="bar"></div></div>
+<canvas id="particles"></canvas>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="cursor-inner"></div>
+<div class="cursor-outer"></div>
+
+<header class="min-h-screen flex flex-col items-center justify-center text-center relative z-10 py-16">
+  <img src="assets/profile.jpg" alt="Dipanshu Vyas" class="w-40 h-40 rounded-full border-4 border-primary mb-6 object-cover"/>
+  <h1 class="text-4xl md:text-5xl font-bold mb-2">Dipanshu Sureshkumar Vyas</h1>
+  <p class="text-xl md:text-2xl mb-4">Computer Science Educator • Programming Mentor • Academic Tech Innovator</p>
+  <p class="text-lg">Ambaji, Gujarat, India • +91 9313931296 • <a href="mailto:idipanshuvyas@gmail.com" class="text-primary hover:underline">idipanshuvyas@gmail.com</a></p>
+  <a href="https://wa.me/919313931296" class="mt-6 inline-block bg-primary hover:bg-secondary text-white px-6 py-3 rounded-full shadow-lg transition">WhatsApp Me</a>
+</header>
+
+<main class="container mx-auto px-4 relative z-10">
+  <section id="about" class="my-20">
+    <h2 class="text-3xl font-semibold mb-4 border-b border-primary pb-2">About Me</h2>
+    <p class="text-lg leading-relaxed">
+      Passionate and technically proficient Computer Teacher with 2 years of dedicated experience educating secondary and higher secondary students. I design engaging curricula covering foundational IT skills, advanced programming (Python, Web Development), and practical electronics. I love fostering a dynamic, technology‑driven learning environment.
+    </p>
+  </section>
+
+  <section id="experience" class="my-20">
+    <h2 class="text-3xl font-semibold mb-4 border-b border-primary pb-2">Professional Experience</h2>
+    <h3 class="text-2xl font-medium mb-2">Computer Teacher – Shri Ambaji Gram Panchayat Higher Secondary School (2024 – Present)</h3>
+    <ul class="list-disc ml-6 space-y-2">
+      <li>Instruct students in Python, HTML, CSS, JavaScript and computer fundamentals.</li>
+      <li>Facilitate hands‑on lab projects, Raspberry Pi experiments, and DIY electronics.</li>
+      <li>Developed an automated teacher‑subject scheduling & school timetabling system using advanced Google Sheets logic.</li>
+      <li>Managed digital admissions workflow for the 2026‑27 academic year.</li>
+      <li>Implemented structured attendance tracking and reporting systems.</li>
+    </ul>
+  </section>
+
+  <section id="education" class="my-20">
+    <h2 class="text-3xl font-semibold mb-4 border-b border-primary pb-2">Education</h2>
+    <p class="text-lg"><strong>B.E. Computer Engineering</strong> – CVM MBIT (2025)</p>
+    <p class="mt-2">Key Project: <em>AI‑Powered Resume Screening System</em> – built with NLP for automated candidate filtering.</p>
+  </section>
+
+  <section id="skills" class="my-20">
+    <h2 class="text-3xl font-semibold mb-4 border-b border-primary pb-2">Technical & Teaching Skills</h2>
+    <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+      <span class="bg-surface px-3 py-1 rounded">Python</span>
+      <span class="bg-surface px-3 py-1 rounded">HTML5</span>
+      <span class="bg-surface px-3 py-1 rounded">CSS3</span>
+      <span class="bg-surface px-3 py-1 rounded">JavaScript</span>
+      <span class="bg-surface px-3 py-1 rounded">PowerShell</span>
+      <span class="bg-surface px-3 py-1 rounded">SQLite</span>
+      <span class="bg-surface px-3 py-1 rounded">Raspberry Pi</span>
+      <span class="bg-surface px-3 py-1 rounded">Hardware Troubleshooting</span>
+      <span class="bg-surface px-3 py-1 rounded">Curriculum Planning</span>
+      <span class="bg-surface px-3 py-1 rounded">Lab Instruction</span>
+      <span class="bg-surface px-3 py-1 rounded">Student Mentorship</span>
+      <span class="bg-surface px-3 py-1 rounded">Advanced Google Sheets</span>
+    </div>
+  </section>
+
+  <section id="contact" class="my-20 text-center">
+    <h2 class="text-3xl font-semibold mb-4 border-b border-primary pb-2">Contact</h2>
+    <p class="text-lg mb-2"><strong>Phone:</strong> +91 9313931296</p>
+    <p class="text-lg mb-2"><strong>Email:</strong> <a href="mailto:idipanshuvyas@gmail.com" class="text-primary hover:underline">idipanshuvyas@gmail.com</a></p>
+    <p class="text-lg mb-4"><strong>Location:</strong> Ambaji, Gujarat, India</p>
+    <img src="assets/signature.png" alt="Signature" class="mx-auto w-48"/>
+  </section>
+</main>
+
+<footer class="text-center py-6 bg-dark text-sm">
+  <p>&copy; 2026 Dipanshu Vyas. All rights reserved.</p>
+</footer>
+
+<!-- GSAP & ScrollTrigger -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script>
+// Custom cursor
+const cursorInner = document.querySelector('.cursor-inner');
+const cursorOuter = document.querySelector('.cursor-outer');
+let mouseX = 0, mouseY = 0, posX = 0, posY = 0;
+document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; cursorInner.style.transform = `translate(${mouseX}px,${mouseY}px)`; });
+function animateOuter(){ posX += (mouseX - posX) * 0.15; posY += (mouseY - posY) * 0.15; cursorOuter.style.transform = `translate(${posX}px,${posY}px)`; requestAnimationFrame(animateOuter); }
+animateOuter();
+
+// Loader simulation
+window.addEventListener('load',()=>{ setTimeout(()=>{ gsap.to('#loader', {opacity:0, duration:0.6, onComplete:()=>{document.getElementById('loader').remove();}}); }, 800); });
+
+// Particle network
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let particles = [];
+function resizeCanvas(){ canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+window.addEventListener('resize', resizeCanvas);
+resizeCanvas();
+function initParticles(){ particles = []; const count = Math.min(80, Math.floor((canvas.width * canvas.height) / 15000)); for(let i=0;i<count;i++){ particles.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx: (Math.random()-0.5)*0.5, vy: (Math.random()-0.5)*0.5, size: Math.random()*2+0.5}); } }
+function drawParticles(){ ctx.clearRect(0,0,canvas.width,canvas.height);
+  ctx.fillStyle = 'rgba(99,102,241,0.6)';
+  particles.forEach(p=>{ ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2); ctx.fill(); });
+  // lines
+  for(let i=0;i<particles.length;i++){
+    for(let j=i+1;j<particles.length;j++){
+      const dx = particles[i].x - particles[j].x;
+      const dy = particles[i].y - particles[j].y;
+      const dist = Math.hypot(dx,dy);
+      if(dist < 120){ const alpha = 1 - dist/120; ctx.strokeStyle = `rgba(99,102,241,${alpha*0.4})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y); ctx.stroke(); }
+    }
+  }
+}
+function animate(){ particles.forEach(p=>{ p.x += p.vx; p.y += p.vy; if(p.x<0||p.x>canvas.width) p.vx*=-1; if(p.y<0||p.y>canvas.height) p.vy*=-1; }); drawParticles(); requestAnimationFrame(animate); }
+initParticles(); animate();
+
+// Section reveal via ScrollTrigger
+gsap.utils.toArray('section').forEach(sec=>{ gsap.fromTo(sec,{opacity:0,y:30},{opacity:1,y:0,scrollTrigger:{trigger:sec,start:'top 85%',toggleActions:'play none none none'}}); });
+</script>
+</body>
+</html>
